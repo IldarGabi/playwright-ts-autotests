@@ -9,7 +9,7 @@ test.use({
 });
 
 test.describe('Бронирование через API', () => {
-    test('GET /booking возвращает список бронирований', async ({ bookingApi }) => {
+    test('GET /booking возвращает список бронирований', { tag: '@smoke' }, async ({ bookingApi }) => {
         const getBookingResp = await bookingApi.getBookingList();
 
         expect(getBookingResp.status()).toBe(200);
@@ -20,7 +20,7 @@ test.describe('Бронирование через API', () => {
         expect(bookings.length).toBeGreaterThan(0);
         expect(bookings[0]).toHaveProperty('bookingid')
     });
-    test('GET /booking/{id} возвращает созданное бронирование', async ({ bookingApi, createdBooking }) => {
+    test('GET /booking/{id} возвращает созданное бронирование', { tag: '@smoke' }, async ({ bookingApi, createdBooking }) => {
         const response = await bookingApi.getBookingById(createdBooking.bookingid);
 
         expect(response.status()).toBe(200);

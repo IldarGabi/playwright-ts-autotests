@@ -7,7 +7,8 @@
     "test:ui": "playwright test tests/login.spec.ts tests/inventory.spec.ts tests/mock.spec.ts",
     "test:api": "playwright test tests/api",
     "report": "playwright show-report",
-    "allure": "allure generate allure-results -o allure-report && allure open allure-report"
+    "allure": "allure generate allure-results -o allure-report && allure open allure-report",
+    "test:smoke": "playwright test --grep @smoke"
   },
   "keywords": [],
   "author": "",

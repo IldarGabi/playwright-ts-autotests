@@ -17,7 +17,7 @@ test.describe('Проверка добавления и удаление тов�
         await inventoryPage.open();
         await inventoryPage.addItems(productIdstForAdd);
     });
-    test('Добавлено 2 товара в корзину', async ({ inventoryPage }) => {
+    test('Добавлено 2 товара в корзину', { tag: '@smoke' }, async ({ inventoryPage }) => {
         await expect(inventoryPage.cartBadge).toHaveText('2');
     });
     test('Удален 1 товар из корзины', async ({ inventoryPage }) => {
