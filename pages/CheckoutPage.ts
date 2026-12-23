@@ -1,5 +1,11 @@
 import { type Page, type Locator } from '@playwright/test';
 
+export type CustomerInfo = {
+    firstName: string;
+    lastName: string;
+    postalCode: string;
+};
+
 export class CheckoutPage {
 
     constructor(readonly page: Page) { }
@@ -24,6 +30,10 @@ export class CheckoutPage {
         return this.page.locator('[data-test="continue"]');
     }
 
+    get totalAmountLabel(): Locator {
+        return this.page.locator('[data-test="total-label"]');
+    }
+
     get finishBtn(): Locator {
         return this.page.locator('[data-test="finish"]');
     }
@@ -32,10 +42,10 @@ export class CheckoutPage {
         return this.page.locator('[data-test="complete-header"]');
     }
 
-    async fillCustomerInfo(firstName: string, lastName: string, postalCode: string): Promise<void> {
-        await this.firstNameInput.fill(firstName);
-        await this.lastNameInput.fill(lastName);
-        await this.postalCodeInput.fill(postalCode);
+    async fillCustomerInfo(customerData: CustomerInfo): Promise<void> {
+        await this.firstNameInput.fill(customerData.firstName);
+        await this.lastNameInput.fill(customerData.lastName);
+        await this.postalCodeInput.fill(customerData.postalCode);
         await this.continueBtn.click();
     }
 }
