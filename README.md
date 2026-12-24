@@ -1,5 +1,9 @@
 # Playwright + TypeScript autotests
 
+![Playwright Tests](https://github.com/IldarGabi/playwright-ts-autotests/actions/workflows/playwright.yml/badge.svg)
+
+**Allure-отчёт последнего прогона:** https://ildargabi.github.io/playwright-ts-autotests/
+
 Учебный проект автоматизации тестирования: UI- и API-автотесты на Playwright и TypeScript.
 
 ## Что внутри
