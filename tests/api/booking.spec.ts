@@ -17,9 +17,7 @@ test.describe('Бронирование через API', () => {
 
         const bookings = BookingListSchema.parse(await getBookingResp.json());
 
-        expect(Array.isArray(bookings)).toBe(true);
         expect(bookings.length).toBeGreaterThan(0);
-        expect(bookings[0]).toHaveProperty('bookingid')
     });
     test('GET /booking/{id} возвращает созданное бронирование', { tag: '@smoke' }, async ({ bookingApi, createdBooking }) => {
         const response = await bookingApi.getBookingById(createdBooking.bookingid);

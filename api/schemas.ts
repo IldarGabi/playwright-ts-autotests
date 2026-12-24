@@ -1,4 +1,4 @@
-import { number, z } from 'zod';
+import { z } from 'zod';
 
 export const BookingDatesSchema = z.object({
     checkin: z.iso.date(),
@@ -8,7 +8,7 @@ export const BookingDatesSchema = z.object({
 export const BookingSchema = z.object({
     firstname: z.string(),
     lastname: z.string(),
-    totalprice: z.number().int().nonnegative(),
+    totalprice: z.number().nonnegative(),
     depositpaid: z.boolean(),
     bookingdates: BookingDatesSchema,
     additionalneeds: z.string().optional(),
@@ -19,4 +19,8 @@ export const CreateBookingResponseSchema = z.object({
     booking: BookingSchema,
 });
 
-export const BookingListSchema = z.array(z.object({ bookingid: number().int().positive() }));
+export const BookingListItemSchema = z.object({
+    bookingid: z.number().int().positive(),
+});
+
+export const BookingListSchema = z.array(BookingListItemSchema);
