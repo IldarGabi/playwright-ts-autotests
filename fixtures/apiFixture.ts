@@ -1,5 +1,6 @@
 import { test as base, expect } from '@playwright/test';
 import { type CreateBookingResponse } from '../api/types';
+import { CreateBookingResponseSchema } from '../api/schemas';
 import { BookingApi } from '../api/BookingApi';
 import { defaultBooking } from '../api/testData';
 
@@ -28,7 +29,7 @@ export const test = base.extend<ApiFixtures>({
 
         expect(response.ok()).toBeTruthy();
 
-        const body: CreateBookingResponse = await response.json();
+        const body = CreateBookingResponseSchema.parse(await response.json());
 
         // данные бронирования для тестов
         await use(body);

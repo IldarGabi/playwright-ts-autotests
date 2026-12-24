@@ -18,6 +18,7 @@
     "@playwright/test": "^1.65.0",
     "@types/node": "^26.6.6",
     "allure": "^3.22.1",
-    "allure-playwright": "^3.15.0"
+    "allure-playwright": "^3.15.0",
+    "zod": "^4.6.7"
   }
 }

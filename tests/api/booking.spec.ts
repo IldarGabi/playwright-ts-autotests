@@ -1,5 +1,6 @@
 import { test, expect } from '../../fixtures/apiFixture';
-import { type Booking, BookingListItem } from '../../api/types';
+import { type Booking } from '../../api/types';
+import { BookingSchema, BookingListSchema } from '../../api/schemas';
 import { defaultBooking } from '../../api/testData';
 
 
@@ -14,7 +15,7 @@ test.describe('Бронирование через API', () => {
 
         expect(getBookingResp.status()).toBe(200);
 
-        const bookings: BookingListItem[] = await getBookingResp.json();
+        const bookings = BookingListSchema.parse(await getBookingResp.json());
 
         expect(Array.isArray(bookings)).toBe(true);
         expect(bookings.length).toBeGreaterThan(0);
@@ -25,7 +26,7 @@ test.describe('Бронирование через API', () => {
 
         expect(response.status()).toBe(200);
 
-        const body: Booking = await response.json();
+        const body = BookingSchema.parse(await response.json());
 
         expect(body).toEqual(defaultBooking);
     });
@@ -36,7 +37,7 @@ test.describe('Бронирование через API', () => {
 
         expect(putResponse.status()).toBe(200)
 
-        const putRespBody: Booking = await putResponse.json();
+        const putRespBody = BookingSchema.parse(await putResponse.json());
 
         expect(putRespBody).toEqual(updateBooking);
     });

@@ -1,20 +1,11 @@
+import { z } from 'zod';
+import { BookingSchema, CreateBookingResponseSchema, BookingListSchema, BookingDatesSchema } from './schemas';
 
-export type BookingDates = { checkin: string; checkout: string };
 
-export type Booking = {
-    firstname: string;
-    lastname: string;
-    totalprice: number;
-    depositpaid: boolean;
-    bookingdates: BookingDates;
-    additionalneeds?: string;
-};
+export type BookingDates = z.infer<typeof BookingDatesSchema>;
 
-export type CreateBookingResponse = {
-    bookingid: number;
-    booking: Booking;
-};
+export type Booking = z.infer<typeof BookingSchema>;
 
-export type BookingListItem = {
-    bookingid: number;
-};
+export type CreateBookingResponse = z.infer<typeof CreateBookingResponseSchema>;
+
+export type BookingListItem = z.infer<typeof BookingListSchema>;
